@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Aduuz!</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;overflow:hidden;font-family:Georgia,serif;color:#fff;
+    background:radial-gradient(circle at 50% 20%,#55306f 0,#21152f 45%,#100d1b 100%);
+    display:grid;place-items:center;text-align:center}
+  .glow{position:absolute;width: min(80vw,520px);height:min(80vw,520px);border-radius:50%;
+    background:#f4a7c8;filter:blur(110px);opacity:.16;animation:pulse 4s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.18);opacity:.28}}
+  .card{position:relative;width:min(90%,540px);padding:48px 24px;border:1px solid #ffffff35;
+    border-radius:28px;background:#ffffff0d;backdrop-filter:blur(10px);
+    box-shadow:0 20px 80px #0005;animation:appear 1.2s ease both}
+  @keyframes appear{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+  .sparkle{font-size:30px;letter-spacing:12px;margin-bottom:24px;animation:twinkle 1.8s infinite alternate}
+  @keyframes twinkle{to{opacity:.45;transform:scale(1.08)}}
+  h1{font-size:clamp(34px,8vw,58px);line-height:1.12;margin:0;color:#ffd9e8;
+    text-shadow:0 0 25px #ff9acb70}
+  .year{font-family:Arial,sans-serif;font-size:clamp(18px,4vw,24px);letter-spacing:9px;
+    margin:18px 0 28px;color:#f7d9e9}
+  p{font-family:Arial,sans-serif;font-size:16px;line-height:1.7;color:#f5eaf2;margin:0}
+  .heart{font-size:27px;margin-top:25px;animation:beat 1s infinite}
+  @keyframes beat{50%{transform:scale(1.25)}}
+  .hint{position:absolute;bottom:18px;left:0;right:0;font:11px Arial,sans-serif;letter-spacing:2px;color:#ffffff75}
+  .confetti{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;opacity:.8;
+    animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main class="card">
+  <div class="sparkle">✦ ✧ ✦</div>
+  <h1>HAPPYYYY<br>NEW YEARRRR</h1>
+  <div class="year">2027</div>
+  <p>Wishing you a year full of happiness,<br>beautiful memories and endless smiles. ✨</p>
+  <div class="heart">♡</div>
+  <h2 style="font: bold 25px Arial,sans-serif;letter-spacing:2px;color:#ffd9e8;margin:14px 0 0">ADUUZ</h2>
+</main>
+<div class="hint">A LITTLE NEW YEAR SURPRISE ✨</div>
+<script>
+const colors=['#ffd1e6','#f7d58b','#d9c6ff','#ffffff'];
+for(let i=0;i<55;i++){
+  const e=document.createElement('i');e.className='confetti';
+  e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];
+  e.style.animationDuration=(5+Math.random()*7)+'s';
+  e.style.animationDelay=(-Math.random()*10)+'s';
+  e.style.transform='rotate('+Math.random()*360+'deg)';
+  document.body.appendChild(e);
+}
+</script>
+</body>
+</html>
